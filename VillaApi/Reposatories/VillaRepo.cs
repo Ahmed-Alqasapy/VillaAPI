@@ -11,20 +11,24 @@ namespace VillaApi.Reposatories
         public async Task<ApiPagedResult<Villa>> FindVillas(VillaQueryParams q)
         {
 
+            //Pagination
             var page = q.Page;
 
             var pageSize = Math.Clamp(q.PageSize, 1, 100);
 
+
             IQueryable<Villa> query = _db.Villas.AsNoTracking();
 
-            #region FILER LATER BETTER APPROACH
+            #region FILER LATER BETTER APPROACH 
+            //This is the approach i got
 
-            //APlly Filtering 
+            //Apply Filtering 
             if (q.MinRate is not null) query = query.Where(v => v.Rate >= q.MinRate);
             if (q.MaxRate is not null) query = query.Where(v => v.Rate <= q.MaxRate);
             if (q.Occupancy is not null) query =query.Where(v => v.Occupancy >= q.Occupancy);
             //Search by name
-            if (q.Search is not null) query = query.Where(v => v.Name.Contains(q.Search));
+            if(!string.IsNullOrWhiteSpace(q.Search))
+                 query = query.Where(v => v.Name.Contains(q.Search.Trim()));
 
  
             #endregion
@@ -46,11 +50,12 @@ namespace VillaApi.Reposatories
 
             bool desc = String.Equals(q.SortDir, "desc", StringComparison.OrdinalIgnoreCase);
 
+            //Sorting 
             query = desc
                 ? query.OrderByDescending(keySelector: KeyValueSort).ThenByDescending(v => v.Id) 
                 :query.OrderBy(keySelector: KeyValueSort).ThenBy(v => v.Id);
 
-    
+            //Pagination.
             var items = await query
                 .Skip((page-1)*pageSize)
                 .Take(pageSize)

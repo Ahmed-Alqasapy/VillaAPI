@@ -16,7 +16,6 @@ namespace RoyalVilla.DTO
 
         public int PageSize { get; set; }
 
-
         public int TotalItems {  get; set; }
 
         public bool IsFirst => Page <= 1;

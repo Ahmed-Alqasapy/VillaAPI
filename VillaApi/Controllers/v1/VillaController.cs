@@ -33,7 +33,7 @@ namespace VillaApi.Controllers.v1
         {
             
 
-            var responseVillaDto =await _villaService.GetAllVillas(q);
+                var responseVillaDto =await _villaService.GetAllVillas(q);
 
                 return ApiResponse<ApiPagedResult<VillaDTo>>
               .Ok(responseVillaDto, responseVillaDto.Items.Count() == 0 ? "No villas found." : "Villas retrieved successfully.",null)

@@ -15,6 +15,7 @@ namespace VillaApi.Services
 {
     public class AuthService : IAuthService
     {
+        //HttpContext context ;
 
         ApplicationDbContext _db;
         IMapper _map;
@@ -41,6 +42,8 @@ namespace VillaApi.Services
             {
                 var user = await _db.Users.FirstOrDefaultAsync(u => u.Email.ToLower() == loginRequestDTO.Email.ToLower());
 
+                
+                
                 if (user == null || user.Password != loginRequestDTO.Password)
                 {
 

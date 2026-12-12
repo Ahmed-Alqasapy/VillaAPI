@@ -120,7 +120,7 @@ namespace VillaApi
                 j.Converters.Add(new JsonStringEnumConverter());
                 j.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
                 j.ReferenceHandler = ReferenceHandler.IgnoreCycles;
-                j.Encoder = JavaScriptEncoder.Create(UnicodeRanges.BasicLatin, UnicodeRanges.Arabic);
+                //j.Encoder = JavaScriptEncoder.Create(UnicodeRanges.BasicLatin, UnicodeRanges.Arabic);
             });
 
             // ── API versioning ──
